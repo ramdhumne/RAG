@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAGpipe — retrieval-augmented document Q&A</title>
+  <link rel="stylesheet" href="/style.css?v=4" />
+</head>
+<body>
+  <!-- ===================== AUTH ===================== -->
+  <section id="auth" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand">
+        <span class="brand-mark">◈</span>
+        <h1>RAGpipe</h1>
+      </div>
+      <p class="tagline">Drop in any document. Ask it anything. Answers stay grounded in your data.</p>
+
+      <div class="tabs">
+        <button class="tab active" data-mode="login">Sign in</button>
+        <button class="tab" data-mode="register">Create account</button>
+      </div>
+
+      <label class="field">
+        <span>Email</span>
+        <input id="email" type="email" autocomplete="email" placeholder="you@example.com" />
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input id="password" type="password" autocomplete="current-password" placeholder="min 8 characters" />
+      </label>
+
+      <button id="auth-submit" class="btn-primary">Sign in</button>
+      <p id="auth-error" class="error"></p>
+      <p id="forgot-link-wrap" style="text-align:center;margin-top:.5rem">
+        <button id="forgot-link" class="btn-link">Forgot password?</button>
+      </p>
+    </div>
+
+    <!-- Forgot-password flow (hidden by default) -->
+    <div id="forgot-card" class="auth-card hidden">
+      <button id="forgot-back" class="btn-link" style="margin-bottom:1rem">← Back to sign in</button>
+      <h2 style="margin-bottom:1rem;font-size:1.1rem">Reset your password</h2>
+
+      <!-- Step 1: enter email -->
+      <div id="forgot-step1">
+        <label class="field">
+          <span>Email</span>
+          <input id="reset-email" type="email" autocomplete="email" placeholder="you@example.com" />
+        </label>
+        <button id="forgot-submit" class="btn-primary" style="width:100%">Get reset token</button>
+      </div>
+
+      <!-- Step 2: enter token + new password (shown after step 1 succeeds) -->
+      <div id="forgot-step2" class="hidden">
+        <div id="token-box" style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:.75rem;margin-bottom:1rem;word-break:break-all;font-family:monospace;font-size:.85rem"></div>
+        <label class="field">
+          <span>Reset token</span>
+          <input id="reset-token" type="text" placeholder="Paste token here" />
+        </label>
+        <label class="field">
+          <span>New password</span>
+          <input id="reset-password" type="password" placeholder="min 8 characters" />
+        </label>
+        <button id="reset-submit" class="btn-primary" style="width:100%">Set new password</button>
+      </div>
+
+      <p id="forgot-error" class="error"></p>
+      <p id="forgot-success" style="color:var(--success,#22c55e);font-size:.85rem;margin-top:.5rem"></p>
+    </div>
+    <footer class="auth-foot">End-to-end RAG pipeline · FastAPI · ChromaDB · sentence-transformers</footer>
+  </section>
+
+  <!-- ===================== APP ===================== -->
+  <main id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand small">
+        <span class="brand-mark">◈</span>
+        <h1>RAGpipe</h1>
+      </div>
+
+      <div class="upload-zone" id="upload-zone">
+        <input id="file-input" type="file"
+               accept=".pdf,.txt,.md,.csv,.xlsx,.xls,.json,.docx" hidden />
+        <div class="upload-inner">
+          <span class="up-icon">⬆</span>
+          <p>Drop a file or <strong>browse</strong></p>
+          <small>pdf · docx · csv · xlsx · json · txt · md</small>
+        </div>
+      </div>
+      <div id="upload-status" class="upload-status"></div>
+
+      <h2 class="section-label">Your documents</h2>
+      <ul id="doc-list" class="doc-list"></ul>
+
+      <button id="logout" class="btn-ghost">Sign out</button>
+    </aside>
+
+    <section class="workspace">
+      <header class="ws-header">
+        <div>
+          <h2 id="active-title">No document selected</h2>
+          <p id="active-meta" class="ws-meta">Select or upload a document to begin.</p>
+        </div>
+        <span id="provider-badge" class="badge"></span>
+      </header>
+
+      <div id="chat" class="chat"></div>
+
+      <div class="composer">
+        <textarea id="question" rows="1"
+                  placeholder="Ask something about the selected document…"
+                  disabled></textarea>
+        <button id="ask" class="btn-primary" disabled>Ask</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js?v=4"></script>
+</body>
+</html>

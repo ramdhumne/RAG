@@ -1,0 +1,22 @@
+# Secrets & data
+.env
+data/
+*.db
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+.claude/
+
+# Logs & test artifacts
+uvicorn.log
+test_*.txt
